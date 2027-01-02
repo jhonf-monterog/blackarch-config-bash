@@ -1,13 +1,16 @@
 # shellcheck shell=bash
-# colors
-blue="$(tput bold; tput setaf 4)"
-cyan="$(tput bold; tput setaf 6)"
-if [ "$(tput colors 2>/dev/null || echo 0)" -ge 16 ]; then
-  darkgrey="$(tput setaf 8)"
-else
-  darkgrey="$(tput bold ; tput setaf 0)"
-fi
-nc="$(tput sgr0)"
+# colors. Without a terminal (a script, cron, "ssh HOST COMMAND") there are none, and tput
+# says so on each line: nothing of that is shown
+{
+  blue="$(tput bold; tput setaf 4)"
+  cyan="$(tput bold; tput setaf 6)"
+  if [ "$(tput colors || echo 0)" -ge 16 ]; then
+    darkgrey="$(tput setaf 8)"
+  else
+    darkgrey="$(tput bold ; tput setaf 0)"
+  fi
+  nc="$(tput sgr0)"
+} 2>/dev/null
 
 # exports
 # added to the PATH of /etc/profile, not in its place; a shell inside another one
